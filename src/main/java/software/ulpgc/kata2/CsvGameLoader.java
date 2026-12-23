@@ -30,13 +30,13 @@ public class CsvGameLoader implements GameLoader {
                 if(line.isBlank()) {
                     continue;
                 }
-                games.add(paserLine(line, lineNumber));
+                games.add(parseLine(line, lineNumber));
             }
         }
         return games;
     }
 
-    private Game paserLine(String line, int lineNumber) {
+    private Game parseLine(String line, int lineNumber) {
         return null;
     }
 }
