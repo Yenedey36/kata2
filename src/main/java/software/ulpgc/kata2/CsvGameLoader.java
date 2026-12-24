@@ -37,6 +37,24 @@ public class CsvGameLoader implements GameLoader {
     }
 
     private Game parseLine(String line, int lineNumber) {
-        return null;
+        String[] parts = line.split(",", -1);
+        if(parts.length != 5){
+            throw new IllegalArgumentException(
+                    "Malformed CSV row at line " + lineNumber + ": expected 5 columns, got " +parts.length
+            );
+        }
+
+        try {
+            String title = parts[0].trim();
+            String platform = parts[1].trim();
+            String genre = parts[2].trim();
+            int year = Integer.parseInt(parts[3].trim());
+            double salesMillions = Double.parseDouble(parts[4].trim());
+            return new Game(title, platform, genre, year, salesMillions);
+        } catch (NumberFormatException e){
+            throw new IllegalArgumentException(
+                    "Invalid number format at line " + lineNumber + ": " + line, e
+            );
+        }
     }
 }
